@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toppings | Icylicious</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #ffc0cb;
+      --secondary: #d8b4fe;
+      --accent: #a5f3fc;
+      --dark: #333;
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #f7f8fc;
+      margin: 0;
+      padding: 0;
+      color: var(--dark);
+    }
+
+    /* Header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar .logo {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      color: white;
+      text-shadow: 1px 1px 2px #555;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .nav-icons a {
+      color: white;
+      margin-left: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .nav-icons a:hover {
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: var(--font-title);
+      text-align: center;
+      color: var(--secondary);
+      font-size: 2.8rem;
+      margin: 2rem 0 1rem 0;
+    }
+
+    /* Layout */
+    .main-content {
+      display: flex;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: auto;
+      padding: 1rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    #cart {
+      flex: 1 1 280px;
+      max-width: 300px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    #cart h3 {
+      font-size: 1.2rem;
+      margin-top: 0;
+    }
+
+    #cart-items div {
+      margin-bottom: 4px;
+    }
+
+    #cart button.remove-btn {
+      margin-left: 5px;
+      background: rgb(141, 54, 54);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    #cart button.checkout-btn {
+      margin-top: 10px;
+      background-color: #67e8f9;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .toppings {
+      flex: 3 1 700px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .topping-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .topping-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .topping-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .topping-card h3 {
+      font-family: var(--font-title);
+      color: var(--secondary);
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .topping-card p {
+      margin: 0.5rem 0;
+    }
+
+    .topping-card button {
+      background-color: var(--accent);
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .topping-card button:hover {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    #checkout-modal, #modal-overlay {
+      display: none;
+      position: fixed;
+    }
+
+    #checkout-modal {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    #modal-overlay {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
+
+    footer {
+      margin-top: 4rem;
+      background: #2d2d2d;
+      color: #eee;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    footer .footer-logo {
+      font-family: var(--font-title);
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    footer .footer-socials a {
+      margin: 0 0.5rem;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    footer .footer-socials a:hover {
+      color: var(--accent);
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #cart {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar">
+  <div class="logo">🍨 Icylicious</div>
+  <ul class="nav-links">
+    <li><a href="ice.html">Home</a></li>
+    <li><a href="toppings.html">Toppings</a></li>
+  </ul>
+  <div class="nav-icons">
+    <a href="https://instagram.com/your_instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://facebook.com/your_facebook" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://youtube.com/your_channel" target="_blank"><i class="fab fa-youtube"></i></a>
+  </div>
+</nav>
+
+<h1>Choose Your Favorite Toppings!</h1>
+
+<div class="main-content">
+  <div id="cart">
+    <h3>🛒 Cart</h3>
+    <div id="cart-items">No items</div>
+    <div><strong>Total:</strong> ₨<span id="total">0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <div class="toppings">
+    <!-- Original toppings -->
+    <div class="topping-card"><img src="Pics/sprinkels.jpg"><h3>Sprinkles</h3><p>₨50</p><button onclick="addToCart('Sprinkles', 50)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/choco_syp.jpg"><h3>Chocolate Syrup</h3><p>₨70</p><button onclick="addToCart('Chocolate Syrup', 70)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/nuts.jpg"><h3>Chopped Nuts</h3><p>₨80</p><button onclick="addToCart('Chopped Nuts', 80)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/cherries.jpg"><h3>Glazed Cherries</h3><p>₨60</p><button onclick="addToCart('Glazed Cherries', 60)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/wippedcream.jpg"><h3>Whipped Cream</h3><p>₨90</p><button onclick="addToCart('Whipped Cream', 90)">Add to Cart</button></div>
+
+    <!-- New toppings -->
+    <div class="topping-card"><img src="Pics/honey.jpg"><h3>Honey Drizzle</h3><p>₨65</p><button onclick="addToCart('Honey Drizzle', 65)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/crumble.jpg"><h3>Cookie Crumble</h3><p>₨85</p><button onclick="addToCart('Cookie Crumble', 85)">Add to Cart</button></div>
+    <div class="topping-card"><img src="Pics/ban.jpg"><h3>Banana Slices</h3><p>₨70</p><button onclick="addToCart('Banana Slices', 70)">Add to Cart</button></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="checkout-modal">
+  <h2>🎉 Checkout Successful!</h2>
+  <p id="checkout-message"></p>
+  <button onclick="closeModal()">OK</button>
+</div>
+<div id="modal-overlay"></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">🍦 Icylicious Treats</div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/your_instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://facebook.com/your_facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://youtube.com/your_channel"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p>Crafted with love & sweetness. &copy; 2025 Icylicious. All rights reserved.</p>
+</footer>
+
+<script>
+  const cart = [];
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    renderCart();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const cartItems = document.getElementById('cart-items');
+    const totalAmount = document.getElementById('total');
+
+    if (cart.length === 0) {
+      cartItems.textContent = "No items";
+      totalAmount.textContent = "0";
+      return;
+    }
+
+    cartItems.innerHTML = cart.map((item, index) =>
+      `<div>• ${item.name} - ₨${item.price}
+        <button class="remove-btn" onclick="removeFromCart(${index})">x</button>
+      </div>`
+    ).join('');
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    totalAmount.textContent = total;
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('checkout-message').innerHTML = `Total: ₨${total}<br>Thanks for topping it up with us! 🍨✨`;
+    document.getElementById('checkout-modal').style.display = 'block';
+    document.getElementById('modal-overlay').style.display = 'block';
+    cart.length = 0;
+    renderCart();
+  }
+
+  function closeModal() {
+    document.getElementById('checkout-modal').style.display = 'none';
+    document.getElementById('modal-overlay').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

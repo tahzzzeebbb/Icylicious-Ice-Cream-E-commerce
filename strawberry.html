@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Strawberry Dream | Icylicious</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff69b4;
+      --light-pink: #fff0f6;
+      --berry: #d63384;
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #fff;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 2rem;
+    }
+
+    .text-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .text-content h1 {
+      font-family: var(--font-title);
+      color: var(--pink);
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+    }
+
+    .text-content h2 {
+      color: var(--berry);
+      margin-top: 1.5rem;
+      font-size: 1.4rem;
+    }
+
+    .text-content p, .text-content ul, blockquote {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0.5rem 0;
+    }
+
+    .text-content ul {
+      padding-left: 1.2rem;
+    }
+
+    blockquote {
+      font-style: italic;
+      background: var(--light-pink);
+      padding: 1rem;
+      border-left: 5px solid var(--pink);
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    .product-img {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+    }
+
+    .product-img img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      text-decoration: none;
+      background: var(--pink);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    a.back-link:hover {
+      background: var(--berry);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+      }
+
+      .text-content h1, .text-content h2 {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="text-content">
+    <h1>Strawberry Dream</h1>
+
+    <h2>Why You'll Love It</h2>
+    <ul>
+      <li>Fresh strawberry puree blended with cream</li>
+      <li>All-natural color and flavor</li>
+      <li>Light, fruity, and refreshingly smooth</li>
+    </ul>
+
+    <h2>Ingredients</h2>
+    <p>Milk, Cream, Sugar, Strawberries, Lemon Juice, Egg Yolks.</p>
+
+    <h2>Serving Tips</h2>
+    <p>Top with whipped cream and shortcake, or layer into fruit parfaits for a magical treat!</p>
+
+    <h2>Customer Review</h2>
+    <blockquote>
+      “So fresh! It tastes like summer in a scoop. Perfect balance of sweet and creamy.” — Zoe 🍓
+    </blockquote>
+
+    <a href="ice.html" class="back-link">← Back to All Flavors</a>
+  </div>
+
+  <div class="product-img">
+    <img src="Pics/strawberry.jpg" alt="Strawberry Ice Cream">
+  </div>
+</div>
+
+</body>
+</html>

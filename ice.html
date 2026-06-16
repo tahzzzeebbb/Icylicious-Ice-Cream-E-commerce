@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Icylicious 🍦</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ffc0cb;
+      --secondary: #d8b4fe;
+      --accent: #a5f3fc;
+      --mint: #98f5e1;
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #f7f8fc;
+      color: #333;
+    }
+
+    header {
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      color: var(--secondary);
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #555;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      background: linear-gradient(to right, #fcd5ce, #d8b4fe);
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: white;
+      margin-top: 1rem;
+    }
+
+    .products {
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product h3 {
+      font-family: var(--font-title);
+      color: var(--secondary);
+      margin: 0.5rem;
+    }
+
+    .product p {
+      padding: 0 0.5rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--primary);
+      margin: 0.5rem;
+    }
+
+    .footer {
+      background: #fff;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 2rem;
+    }
+
+    .newsletter input {
+      padding: 0.5rem;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    .newsletter button {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-left: 0.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .newsletter button:hover {
+      background: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Icylicious</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="flavour.html">Flavors</a>
+    <a href="parties.html">Parties</a>
+    <a href="toppings.html">Toppings</a>
+    <a href="summer_picks.html">Summer Picks</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Taste the Magic</h1>
+  <p>Unicorn dreams & creamy delights await you 🍦🌈</p>
+</section>
+
+<section class="products">
+  <a href="vanilla.html" class="product">
+    <img src="Pics/vanilla.jpg" alt="Vanilla">
+    <h3>Vanilla Bean Bliss</h3>
+    <p>Classic comfort in every scoop.</p>
+    <div class="price">Rs220</div>
+  </a>
+  <a href="mint.html" class="product">
+    <img src="Pics/mint.jpg" alt="Mint">
+    <h3>Mint Chocolate Chip</h3>
+    <p>Cool, crisp, chocolatey magic!</p>
+    <div class="price">Rs270</div>
+  </a>
+  <a href="strawberry.html" class="product">
+    <img src="Pics/strawberry.jpg" alt="Strawberry">
+    <h3>Strawberry Dream</h3>
+    <p>Sweet berries and creamy joy.</p>
+    <div class="price">Rs230</div>
+  </a>
+  <a href="chocolate.html" class="product">
+    <img src="Pics/chocolate.jpg" alt="Chocolate">
+    <h3>Chocolate Fudge Swirl</h3>
+    <p>Rich, bold, chocolate heaven 🍫</p>
+    <div class="price">Rs250</div>
+  </a>
+</section>
+
+<section class="footer">
+  <div class="newsletter">
+    <p><strong>Stay Icylicious!</strong> ❄️ Sign up for new treats & offers</p>
+    <input type="email" placeholder="Enter your email">
+    <button onclick="alert('Thanks for subscribing!')">Subscribe</button>
+  </div>
+  <p style="margin-top: 1rem;">© 2025 Icylicious | Designed with 🍦 by your friendly dev</p>
+</section>
+
+</body>
+</html>

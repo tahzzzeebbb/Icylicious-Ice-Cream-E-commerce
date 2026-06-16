@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Icylicious - Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #ffc0cb;
+      --secondary: #d8b4fe;
+      --accent: #a5f3fc;
+      --dark: #333;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fffafa;
+      color: var(--dark);
+    }
+
+    .navbar, footer {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 2rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .services-section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .services-section h1 {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      color: var(--secondary);
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Icylicious</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ice.html">Ice Cream</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="services-section">
+    <h1>Our Sweet Services</h1>
+
+    <div class="service-card">
+      <h2>🍨 Ice Cream Catering</h2>
+      <p>Perfect for weddings, birthdays, and events. We bring a customizable ice cream bar right to your venue!</p>
+    </div>
+
+    <div class="service-card">
+      <h2>🍧 Event Hosting</h2>
+      <p>Celebrate with Icylicious! Host your next celebration in our vibrant parlor space with party packages.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>🧁 Custom Creations</h2>
+      <p>Want something special? Work with our flavor artists to craft your own unique ice cream blend!</p>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Icylicious. All services come with sprinkles included ✨</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Icylicious - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #ff9ecb;   /* Light pink from logo */
+      --secondary: #b69fff; /* Purple tone from logo */
+      --accent: #8ee7f0;     /* Aqua/mint tone from logo */
+      --dark: #1d3557;       /* Deep blue background */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #fefaff;
+      color: var(--dark);
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-container img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .logo-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .nav-center a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-icons a {
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .hero video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 30%;
+      left: 10%;
+      background: rgba(0,0,0,0.5);
+      padding: 2rem;
+      border-radius: 10px;
+      color: white;
+      text-shadow: 1px 1px 4px black;
+    }
+
+    .overlay h1 {
+      font-size: 3rem;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .overlay p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    /* Intro Section */
+    .intro {
+      text-align: center;
+      padding: 3rem 1rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .intro h2 {
+      color: var(--secondary);
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    footer .footer-icons a {
+      margin: 0 0.5rem;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    footer .footer-icons a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <img src="icy.png" alt="Icylicious Logo">
+      <div class="logo-text">Icylicious</div>
+    </div>
+    <div class="nav-center">
+      <a href="ice.html">Ice Cream</a>
+      <a href="toppings.html">Toppings</a>
+      <a href="flavour.html">Flavours</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a> 
+    </div>
+    <div class="nav-icons">
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="flavour.html"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero Video Section -->
+  <section class="hero">
+    <video autoplay muted loop>
+      <source src="v1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="overlay">
+      <h1>Welcome to Icylicious</h1>
+      <p>Cool down with happiness in every scoop 🍦</p>
+    </div>
+  </section>
+
+  <!-- About Intro Section -->
+  <section class="intro">
+    <h2>Where Flavors Meet Fantasy</h2>
+    <p>From creamy classics to exotic blends, Icylicious brings frozen dreams to life. Join us for a taste adventure like never before!</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Icylicious. Made with ❤️ and sprinkles.</p>
+    <div class="footer-icons">
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="flavour.html"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

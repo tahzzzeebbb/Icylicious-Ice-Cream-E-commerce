@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Picks | Icylicious</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #f8c5e4; /* Soft Pink */
+      --secondary: #a97bc5; /* Soft Purple */
+      --accent: #4a4a4a; /* Dark Gray */
+      --background: #f7f7fc; /* Light Lavender */
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--background);
+      margin: 0;
+      padding: 2rem;
+      color: var(--accent);
+    }
+
+    h1 {
+      text-align: center;
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+    }
+
+    .sale-banner {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .flavors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .flavor-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .flavor-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .flavor-card h3 {
+      font-family: var(--font-title);
+      margin-top: 0.8rem;
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    .flavor-card p {
+      margin: 5px 0;
+    }
+
+    .flavor-card button {
+      background-color: var(--secondary);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .flavor-card button:hover {
+      background-color: #8c5fa6;
+    }
+
+    #cart {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1rem;
+      width: 230px;
+      font-size: 0.95rem;
+      z-index: 999;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      padding: 2rem 1rem;
+      background: var(--background);
+      text-align: center;
+      color: var(--accent);
+      border-top: 3px solid var(--secondary);
+    }
+
+    .footer-btn {
+      display: inline-block;
+      margin-bottom: 1rem;
+      background: var(--secondary);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .footer-btn:hover {
+      background-color: #8c5fa6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sale-banner">
+    🌞 SUMMER SALE! Get up to <strong>30% OFF</strong> on these cool flavors! 🍦  
+  </div>
+
+  <h1>🌞 Summer Specials! 🍦</h1>
+
+  <div class="flavors" id="summer-flavors"></div>
+
+  <div id="cart">
+    <h3>🛒 Cart</h3>
+    <div id="cart-items">No items</div>
+    <div><strong>Total:</strong> ₨<span id="total">0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <footer class="footer">
+    <a href="ice.html" class="footer-btn">⬅️ Back to Ice Cream Hub</a>
+    <p>Enjoy summer with the coolest flavors! Grab your favorites now! ☀️🍦</p>
+    <p class="copyright">
+      &copy; 2025 Icylicious Flavors. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    const summerFlavors = [
+      { name: "Mango Madness", price: 250, image: "Pics/mango.png" },
+      { name: "Coconut Breeze", price: 260, image: "Pics/cocon.png" },
+      { name: "Berry Blast", price: 280, image: "Pics/berry.jpg" },
+      { name: "Lemon Chill", price: 240, image: "Pics/lemon.png" },
+      { name: "Peachy Delight", price: 230, image: "Pics/peach.jpg" },
+      { name: "Watermelon Frost", price: 270, image: "Pics/water.jpg" },
+    ];
+
+    const flavorContainer = document.getElementById('summer-flavors');
+    const cartItems = document.getElementById('cart-items');
+    const totalAmount = document.getElementById('total');
+    const cart = [];
+
+    summerFlavors.forEach(flavor => {
+      const card = document.createElement('div');
+      card.className = 'flavor-card';
+      card.innerHTML = `
+        <img src="${flavor.image}" alt="${flavor.name}">
+        <h3>${flavor.name}</h3>
+        <p><s>₨${flavor.price + 50}</s> <strong>₨${flavor.price}</strong></p>
+        <button onclick="addToCart('${flavor.name}', ${flavor.price})">Add to Cart</button>
+      `;
+      flavorContainer.appendChild(card);
+    });
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = cart.map((item, index) =>
+        `<div>${item.name} - ₨${item.price} <button onclick="removeFromCart(${index})">x</button></div>`
+      ).join('');
+      totalAmount.textContent = cart.reduce((sum, item) => sum + item.price, 0);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty! Add some delicious ice cream first.");
+        return;
+      }
+      alert(`Thank you for your order! Your total is ₨${totalAmount.textContent}.`);
+      cart.length = 0;
+      renderCart();
+    }
+  </script>
+
+</body>
+</html>

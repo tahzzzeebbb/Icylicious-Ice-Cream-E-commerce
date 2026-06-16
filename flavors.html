@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flavors | Icylicious</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ffc0cb;
+      --secondary: #d8b4fe;
+      --accent: #a5f3fc;
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #f7f8fc;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+    }
+
+    .flavors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .flavor-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .flavor-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .flavor-card h3 {
+      font-family: var(--font-title);
+      margin-top: 0.8rem;
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Explore Our Magical Flavors!</h1>
+
+<div class="flavors">
+  <div class="flavor-card"><img src="Pics/vanilla.jpg" alt="Vanilla"><h3>Vanilla</h3></div>
+  <div class="flavor-card"><img src="Pics/chocolate.jpg" alt="Chocolate"><h3>Chocolate</h3></div>
+  <div class="flavor-card"><img src="Pics/strawberry.jpg" alt="Strawberry"><h3>Strawberry</h3></div>
+  <div class="flavor-card"><img src="Pics/mint.jpg" alt="Mint"><h3>Mint Chocolate</h3></div>
+  <div class="flavor-card"><img src="Pics/cs.PNG" alt="Caramel"><h3>Caramel Swirl</h3></div>
+  <div class="flavor-card"><img src="Pics/pista.PNG" alt="Pistachio"><h3>Pistachio</h3></div>
+  <div class="flavor-card"><img src="Pics/banana.PNG" alt="Banana"><h3>Banana Split</h3></div>
+  <div class="flavor-card"><img src="Pics/blueb.PNG" alt="Blueberry"><h3>Blueberry Bliss</h3></div>
+  <div class="flavor-card"><img src="Pics/candc.PNG" alt="Cookies"><h3>Cookies & Cream</h3></div>
+  <div class="flavor-card"><img src="Pics/cbuzz.PNG" alt="Coffee"><h3>Coffee Buzz</h3></div>
+  <div class="flavor-card"><img src="Pics/mango.PNG" alt="Mango"><h3>Mango Tango</h3></div>
+  <div class="flavor-card"><img src="Pics/ress.PNG" alt="Raspberry"><h3>Raspberry Ripple</h3></div>
+  <div class="flavor-card"><img src="Pics/lemon.PNG" alt="Lemon"><h3>Lemon Zing</h3></div>
+  <div class="flavor-card"><img src="Pics/coco.PNG" alt="Coconut"><h3>Coconut Crush</h3></div>
+  <div class="flavor-card"><img src="Pics/cherry.PNG" alt="Cherry"><h3>Cherry Blossom</h3></div>
+  <div class="flavor-card"><img src="Pics/hazz.PNG" alt="Hazelnut"><h3>Hazelnut Crunch</h3></div>
+  <div class="flavor-card"><img src="Pics/wall.PNG" alt="Walnut"><h3>Walnut Wonder</h3></div>
+  <div class="flavor-card"><img src="Pics/pb.PNG" height=40px width=40px alt="PB"><h3>Peanut Butter Bliss</h3></div>
+  <div class="flavor-card"><img src="Pics/matcha.PNG" alt="Matcha"><h3>Matcha Magic</h3></div>
+  <div class="flavor-card"><img src="Pics/buzz.PNG" alt="Brownie"><h3>Brownie Fudge</h3></div>
+  <div class="flavor-card"><img src="Pics/orange.PNG" alt="Orange"><h3>Orange Cream</h3></div>
+</div>
+
+</body>
+</html>

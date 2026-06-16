@@ -1,0 +1,54 @@
+For Double:
+	//Convert Credit Hours and validate
+            if (!int.TryParse(textBox6.Text, out credit_hours))
+            {
+                MessageBox.Show("Invalid Credit Hours. Please enter a number.");
+                return;
+            }
+
+For Message show:
+	MessageBox.Show("Data Saved Successfully!");
+
+For data saved:
+	private void button1_Click(object sender, EventArgs e)
+        {
+            // Store data from texboxes
+            name = textBox1.Text;
+            reg_no = textBox2.Text;
+
+            //Convert semester and validate
+            if (!int.TryParse(textBox3.Text, out semester))
+            {
+                MessageBox.Show("Invalid Semester. Please enter a number.");
+                return;
+            }
+
+            //Convert CGPA and validate
+            if (!double.TryParse(textBox4.Text, out cgpa))
+            {
+                MessageBox.Show("Invalid CGPA. Please enter a valid number.");
+                return;
+            }
+
+            subject = textBox5.Text;
+
+            //Convert Credit Hours and validate
+            if (!int.TryParse(textBox6.Text, out credit_hours))
+            {
+                MessageBox.Show("Invalid Credit Hours. Please enter a number.");
+                return;
+            }
+
+            MessageBox.Show("Data Saved Successfully!");
+
+        }
+
+
+For data display;
+        private void button2_Click(object sender, EventArgs e)
+        {
+            // Display stored data using string concatenation
+            string message = "Name:" + name + "\n Reg no:" + reg_no + "\n Semester:" + semester + "\n CGPA:" + cgpa + "\n Subject:" + subject + "\n Credit Hours:" + credit_hours;
+            MessageBox.Show(message, "Student Information");
+        }
+

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Icylicious | Magical Flavors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ffc0cb;
+      --secondary: #d8b4fe;
+      --accent: #a5f3fc;
+      --font-main: 'Open Sans', sans-serif;
+      --font-title: 'Pacifico', cursive;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #f7f8fc;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+    }
+
+    .flavors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .flavor-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .flavor-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .flavor-card h3 {
+      font-family: var(--font-title);
+      margin-top: 0.8rem;
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    .flavor-card p {
+      margin: 5px 0;
+    }
+
+    .flavor-card button {
+      background-color: var(--accent);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .flavor-card button:hover {
+      background-color: #67e8f9;
+    }
+
+    #cart {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      width: 230px;
+      font-size: 0.95rem;
+      z-index: 999;
+    }
+
+    #cart h3 {
+      font-size: 1.2rem;
+      margin-top: 0;
+    }
+
+    #cart-items div {
+      margin-bottom: 4px;
+    }
+
+    #cart button.remove-btn {
+      margin-left: 5px;
+      background: rgb(141, 54, 54);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    #cart button.checkout-btn {
+      margin-top: 10px;
+      background-color: #67e8f9;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Modal styles */
+    #checkout-modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      #cart {
+        width: 90%;
+        right: 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Explore Our Magical Flavors!</h1>
+
+  <div id="cart">
+    <h3>🛒 Cart</h3>
+    <div id="cart-items">No items</div>
+    <div><strong>Total:</strong> ₨<span id="total">0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="checkout-modal">
+    <h2>Checkout Successful!</h2>
+    <p id="checkout-message"></p>
+    <button onclick="closeModal()">OK</button>
+  </div>
+  <div id="modal-overlay"></div>
+
+  <div class="flavors" id="flavor-container">
+    <!-- Flavor Cards will go here -->
+  </div>
+
+  <script>
+    const flavors = [
+      { name: "Vanilla", price: 220, image: "Pics/vanilla.jpg" },
+      { name: "Chocolate", price: 250, image: "Pics/chocolate.jpg" },
+      { name: "Strawberry", price: 230, image: "Pics/strawberry.jpg" },
+      { name: "Mint Chocolate", price: 270, image: "Pics/mint.jpg" },
+      { name: "Caramel Swirl", price: 260, image: "Pics/cs.PNG" },
+      { name: "Pistachio", price: 300, image: "Pics/pista.PNG" },
+      { name: "Banana Split", price: 240, image: "Pics/banana.PNG" },
+      { name: "Blueberry Bliss", price: 280, image: "Pics/blueb.PNG" },
+      { name: "Cookies & Cream", price: 250, image: "Pics/candc.PNG" },
+      { name: "Coffee Buzz", price: 260, image: "Pics/cbuzz.PNG" },
+      { name: "Mango Tango", price: 270, image: "Pics/mango.PNG" },
+      { name: "Raspberry Ripple", price: 250, image: "Pics/ress.PNG" },
+      { name: "Lemon Zing", price: 240, image: "Pics/lemon.PNG" },
+      { name: "Coconut Crush", price: 230, image: "Pics/coco.PNG" },
+      { name: "Cherry Blossom", price: 260, image: "Pics/cherry.PNG" },
+      { name: "Hazelnut Crunch", price: 270, image: "Pics/hazz.PNG" },
+      { name: "Walnut Wonder", price: 290, image: "Pics/wall.PNG" },
+      { name: "Peanut Butter", price: 260, image: "Pics/pb.PNG" },
+      { name: "Matcha Magic", price: 280, image: "Pics/matcha.PNG" },
+      { name: "Brownie Fudge", price: 300, image: "Pics/buzz.PNG" },
+      { name: "Orange Cream", price: 250, image: "Pics/orange.PNG" }
+    ];
+
+    const flavorContainer = document.getElementById('flavor-container');
+    const cartItems = document.getElementById('cart-items');
+    const totalAmount = document.getElementById('total');
+    const cart = [];
+
+    // Render flavor cards
+    flavors.forEach(flavor => {
+      const card = document.createElement('div');
+      card.className = 'flavor-card';
+      card.innerHTML = `
+      <img src="${flavor.image}" alt="${flavor.name}">
+      <h3>${flavor.name}</h3>
+      <p>₨${flavor.price}</p>
+      <button onclick="addToCart('${flavor.name}', ${flavor.price})">Add to Cart</button>
+    `;
+      flavorContainer.appendChild(card);
+    });
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItems.textContent = "No items";
+        totalAmount.textContent = "0";
+        return;
+      }
+
+      cartItems.innerHTML = cart.map((item, index) =>
+        `<div>
+        • ${item.name} - ₨${item.price}
+        <button class="remove-btn" onclick="removeFromCart(${index})">x</button>
+      </div>`
+      ).join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      totalAmount.textContent = total;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('checkout-message').innerHTML = `Total: ₨${total}<br>Thank you for your purchase!`;
+      document.getElementById('checkout-modal').style.display = 'block';
+      document.getElementById('modal-overlay').style.display = 'block';
+
+      cart.length = 0; // Clear cart
+      renderCart();
+    }
+
+    function closeModal() {
+      document.getElementById('checkout-modal').style.display = 'none';
+      document.getElementById('modal-overlay').style.display = 'none';
+    }
+  </script>
+
+  <footer
+    style="margin-top: 4rem; padding: 2rem 1rem; background: #b0bfc9; border-top: 2px dashed var(--secondary); text-align: center; color: #444;">
+    <a href="ice.html"
+      style="display: inline-block; margin-bottom: 1rem; background: var(--accent); color: black; padding: 10px 18px; border-radius: 8px; font-weight: bold; text-decoration: none; transition: background 0.3s;">
+      ⬅️ Back to Ice Cream Hub
+    </a>
+    <p style="max-width: 600px; margin: 0 auto 10px auto; font-size: 0.95rem;">
+      Scoop up your favorites and checkout when you're ready! Every flavor is crafted with magic and delight ✨🍦
+    </p>
+    <p style="font-size: 0.85rem; color: #888;">
+      &copy; 2025 Icylicious Flavors. All rights reserved.
+    </p>
+  </footer>
+
+
+</body>
+
+</html>
